@@ -398,6 +398,14 @@ QFontMetricsF.width = QFontMetrics_width
 QFontMetrics.width = QFontMetrics_width
 del QFontMetrics_width
 
+# Forward-compatibility QDropEvent accessors
+if not hasattr(QDropEvent, "position"):
+    QDropEvent.position = lambda self: self.posF()
+if not hasattr(QDropEvent, "buttons"):
+    QDropEvent.buttons = lambda self: self.mouseButtons()
+if not hasattr(QDropEvent, "modifiers"):
+    QDropEvent.modifiers = lambda self: self.keyboardModifiers()
+
 if __QT_VERSION_INFO < (6, 0):
     class QFontDatabase(QFontDatabase):
         def staticwrapper(f):
